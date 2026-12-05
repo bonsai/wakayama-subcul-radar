@@ -217,6 +217,12 @@
   </section>
 
   <div class="list-head">
+    <h2>イベント（日付順）</h2>
+    <span class="count" id="eventCount"></span>
+  </div>
+  <ul class="spots" id="eventList"></ul>
+
+  <div class="list-head">
     <h2>スポット一覧（近い順）</h2>
     <span class="count" id="listCount"></span>
   </div>
@@ -224,6 +230,7 @@
 
   <footer>
     <p>位置づけ：このページは<strong>「和歌山サブカルレーダー」（bonsai/wakayama-subcul-radar）</strong>。和歌山のサブカルスポットをレーダーで見せるページです。民謡のレーダーは <strong>bonsai/minyo-radar</strong>（民謡レーダー）、街道民謡の奈良音声ナビ「迷っていいとも！」は <strong>bonsai/kaidou-minyou</strong> の voice-navi.html が担います。</p>
+    <p>イベントデータ：ベニュー（スポット）に紐づく開催予定・実績を日付順に表示。終了分は「終了」と表示します。</p>
     <p>データ出典：スポットデータは「和歌山サブカルマップ」の16件（ライブハウス／バー／カフェ／レコード・CD店／文化・温泉・ビール）。距離と方角は現在地からの直線距離（ハバーサイン式）。<strong>注記：座標の精度は acc で区別します（address＝住所レベル／area＝地区レベルの概略）</strong>。同一座標に重なるスポットはレーダー上で少しずらして表示しています。</p>
     <p>移植元：レーダー表示は bonsai/minyo-radar の scouter.html（スカウター）を移植したものです。</p>
     <p>音のみナビ：最寄り（または選択中）のスポットまで、距離が近いほどピング音が速く・高くなります。方角はステレオの左右で示します（左にあれば左から、右にあれば右から）。端末の向きが取れる場合は進む向き基準、取れない場合は北基準です。イヤホン推奨。</p>
@@ -266,6 +273,57 @@ var SPOTS = [
   {song:"TimBar（ティムバー）", place:"DJバー・シーシャ", muni:"和歌山市吉田548 ニュー東和コーポ1F", pref:"和歌山県", lat:34.2341611, lng:135.1874206, acc:"address", cat:"バー"},
   {song:"LURU HALL / LURU MUSIC", place:"CDショップ＆ホール", muni:"和歌山市狐島298-1 FOXYテラス2F", pref:"和歌山県", lat:34.2448794, lng:135.1502067, acc:"address", cat:"レコード・CD店"}
 ];
+
+/* ===== イベントデータ（ベニューに紐づく開催予定・実績） ===== */
+var EVENTS = [
+  {title:"あふりらんぽ ONI ライブ", venue:"BAR ZAPPA", date:"2026-11-28", time:"", note:"終了（2026-11-28 実施）"},
+  {title:"F-TEST Newmoon Gathering DAY1", venue:"二ノ丸温泉", date:"2026-12-08", time:"終日", note:"湯浅町"},
+  {title:"F-TEST Newmoon Gathering DAY2", venue:"浮草茶寮", date:"2026-12-09", time:"終日", note:"会場はスポット未登録（湯浅町・住所未確認）"},
+  {title:"F-TEST Newmoon Gathering DAY3", venue:"GOLDEN RIVER / THE LIVING ROOM / NOMCRAFT Brewing", date:"2026-12-10", time:"終日", note:"浄教寺と2会場。深夜アフターは Ujico"},
+  {title:"Fin de Año", venue:"medaka noise", date:"2026-12-19", time:"21:00\u2013翌05:00", note:"和歌山市"}
+];
+
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function nextEventFor(venue){
+  var t = todayStr(), best = null;
+  EVENTS.forEach(function(e){
+    if (e.venue === venue && e.date >= t && (!best || e.date < best.date)) best = e;
+  });
+  return best;
+}
+function renderEvents(){
+  var ul = document.getElementById("eventList");
+  if (!ul) return;
+  var t = todayStr();
+  var sorted = EVENTS.slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+  ul.innerHTML = "";
+  sorted.forEach(function(e){
+    var past = e.date < t;
+    var li = document.createElement("li");
+    var row = document.createElement("button");
+    row.type = "button";
+    row.className = "spot-btn" + (past ? " out" : "");
+    var d = e.date.slice(5).replace("-", "/");
+    row.innerHTML =
+      '<span class="spot-main">' +
+        '<span class="spot-song">' + esc(e.title) + '</span>' +
+        '<span class="spot-sub">' + esc(e.venue) + (e.note ? ' ・ ' + esc(e.note) : '') + '</span>' +
+      '</span>' +
+      '<span class="range-badge">' + (past ? "終了" : "開催予定") + '</span>' +
+      '<span class="spot-dist"><span class="d mono">' + d + '</span>' +
+      '<span class="b">' + esc(e.time || "") + '</span></span>';
+    var idx = -1;
+    SPOTS.forEach(function(s, i){ if (s.song === e.venue) idx = i; });
+    if (idx >= 0) row.addEventListener("click", function(){ selectSpot(idx, true); });
+    li.appendChild(row);
+    ul.appendChild(li);
+  });
+  var upcoming = EVENTS.filter(function(e){ return e.date >= t; }).length;
+  document.getElementById("eventCount").textContent = "開催予定 " + upcoming + " 件 ／ 全 " + EVENTS.length + " 件";
+}
 
 var DEMO_POS = { lat: 34.2369, lng: 135.1666, label: "和歌山県和歌山市・和歌山市駅付近（デモ位置）" };
 var DIRS16 = ["北","北北東","北東","東北東","東","東南東","南東","南南東","南","南南西","南西","西南西","西","西北西","北西","北北西"];
@@ -385,7 +443,7 @@ function render(){
     btn.innerHTML =
       '<span class="spot-main">' +
         '<span class="spot-song">' + esc(c.song) + '</span>' +
-        '<span class="spot-sub">' + esc(c.place) + ' ・ ' + esc(c.muni) + '（' + esc(c.pref) + '）</span>' +
+        '<span class="spot-sub">' + esc(c.place) + ' ・ ' + esc(c.muni) + '（' + esc(c.pref) + '）' + (function(){ var ev = nextEventFor(c.song); return ev ? ' ・ 📅 ' + ev.date.slice(5).replace('-','/') + ' ' + esc(ev.title) : ''; })() + '</span>' +
       '</span>' +
       '<span class="range-badge">' + (inRange ? "範囲内" : "範囲外") + '</span>' +
       '<span class="spot-dist"><span class="d mono">' + fmtDist(c.dist) + '</span>' +
@@ -395,8 +453,9 @@ function render(){
     list.appendChild(li);
   });
   document.getElementById("listCount").textContent =
-    "範囲内 " + inCount + " 件 ／ 全36件";
+    "範囲内 " + inCount + " 件 ／ 全16件";
 
+  renderEvents();
   if (state.selected >= 0) renderDetail();
 }
 
