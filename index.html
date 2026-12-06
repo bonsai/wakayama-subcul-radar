@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>和歌山サブカルレーダー ― 和歌山のサブカルスポット16件</title>
+<title>和歌山サブカルレーダー ― 和歌山のサブカルスポット18件</title>
 <style>
   :root{
     --bg:#02120a; --bg2:#04240f; --panel:#062b13; --panel2:#083a19;
@@ -168,7 +168,7 @@
 
   <header>
     <h1>和歌山サブカルレーダー</h1>
-    <span class="subtitle">SUBCUL RADAR ― 和歌山のサブカルスポット16件（ライブハウス／バー／カフェ／レコード店 ほか）</span>
+    <span class="subtitle">SUBCUL RADAR ― 和歌山のサブカルスポット18件（ライブハウス／バー／カフェ／レコード店 ほか）</span>
     <div class="status" id="statusBox" role="status">
       <span class="dot" aria-hidden="true"></span>
       <div>
@@ -209,7 +209,7 @@
   </div>
   <div class="radar-meta">
     <span>レンジ <span class="mono" id="rangeLabel">32 km（8里）</span> ／ 北が上</span>
-    <span>範囲内 <span class="mono" id="inCount">–</span> 件 ／ 全 <span class="mono">16</span> 件</span>
+    <span>範囲内 <span class="mono" id="inCount">–</span> 件 ／ 全 <span class="mono">18</span> 件</span>
   </div>
 
   <section class="detail empty" id="detail" aria-live="polite">
@@ -231,7 +231,7 @@
   <footer>
     <p>位置づけ：このページは<strong>「和歌山サブカルレーダー」（bonsai/wakayama-subcul-radar）</strong>。和歌山のサブカルスポットをレーダーで見せるページです。民謡のレーダーは <strong>bonsai/minyo-radar</strong>（民謡レーダー）、街道民謡の奈良音声ナビ「迷っていいとも！」は <strong>bonsai/kaidou-minyou</strong> の voice-navi.html が担います。</p>
     <p>イベントデータ：ベニュー（スポット）に紐づく開催予定・実績を日付順に表示。終了分は「終了」と表示します。</p>
-    <p>データ出典：スポットデータは「和歌山サブカルマップ」の16件（ライブハウス／バー／カフェ／レコード・CD店／文化・温泉・ビール）。距離と方角は現在地からの直線距離（ハバーサイン式）。<strong>注記：座標の精度は acc で区別します（address＝住所レベル／area＝地区レベルの概略）</strong>。同一座標に重なるスポットはレーダー上で少しずらして表示しています。</p>
+    <p>データ出典：スポットデータは「和歌山サブカルマップ」の16件＋KAMOGO・浮草茶寮（ライブハウス／バー／カフェ／レコード・CD店／文化・温泉・ビール）。距離と方角は現在地からの直線距離（ハバーサイン式）。<strong>注記：座標の精度は acc で区別します（address＝住所レベル／area＝地区レベルの概略）</strong>。同一座標に重なるスポットはレーダー上で少しずらして表示しています。</p>
     <p>移植元：レーダー表示は bonsai/minyo-radar の scouter.html（スカウター）を移植したものです。</p>
     <p>音のみナビ：最寄り（または選択中）のスポットまで、距離が近いほどピング音が速く・高くなります。方角はステレオの左右で示します（左にあれば左から、右にあれば右から）。端末の向きが取れる場合は進む向き基準、取れない場合は北基準です。イヤホン推奨。</p>
   </footer>
@@ -253,9 +253,9 @@
 <script>
 "use strict";
 
-/* ===== スポットデータ（和歌山サブカルマップの16件） ===== */
+/* ===== スポットデータ（18件） ===== */
 var SPOTS = [
-  /* 和歌山のサブカルスポット16件（和歌山サブカルマップのデータ） */
+  /* 和歌山のサブカルスポット18件 */
   {song:"medaka noise", place:"ライブバー", muni:"和歌山市元寺町4-5 黒岩ビル5F", pref:"和歌山県", lat:34.2386683, lng:135.1767075, acc:"address", cat:"バー"},
   {song:"GOLDEN RIVER / THE LIVING ROOM / NOMCRAFT Brewing", place:"クラフトビール＆ブルワリー", muni:"有田郡有田川町長田546-3（THE LIVING ROOM内）", pref:"和歌山県", lat:34.0746772, lng:135.2140656, acc:"address", cat:"文化・温泉・ビール"},
   {song:"浄教寺", place:"文化スポット", muni:"有田郡有田川町長田542", pref:"和歌山県", lat:34.0751356, lng:135.2140711, acc:"address", cat:"文化・温泉・ビール"},
@@ -263,22 +263,25 @@ var SPOTS = [
   {song:"BAR ZAPPA", place:"DJバー", muni:"和歌山市北新5-93", pref:"和歌山県", lat:34.2349219, lng:135.1782075, acc:"address", cat:"バー"},
   {song:"CLUB GATE", place:"ライブハウス＆クラブ", muni:"和歌山市北新5丁目45", pref:"和歌山県", lat:34.2364719, lng:135.1777019, acc:"address", cat:"ライブハウス"},
   {song:"OLD TIME", place:"ライブハウス", muni:"和歌山市北新5丁目70 ひめビル1F", pref:"和歌山県", lat:34.2352608, lng:135.1778881, acc:"address", cat:"ライブハウス"},
-  {song:"LIVE SPACE MOMENTS", place:"ライブハウス", muni:"和歌山市米屋町3（BLSSビル2F）", pref:"和歌山県", lat:34.2334303, lng:135.1754158, acc:"area", cat:"ライブハウス"},
-  {song:"Sound Toy Box", place:"ライブハウス", muni:"和歌山市新生町（番地は概略）", pref:"和歌山県", lat:34.2236983, lng:135.1888817, acc:"area", cat:"ライブハウス"},
+  {song:"LIVE SPACE MOMENTS", place:"ライブハウス", muni:"和歌山市米屋町3 ブリスビル2F", pref:"和歌山県", lat:34.233565, lng:135.175483, acc:"address", cat:"ライブハウス"},
+  {song:"Sound Toy Box", place:"ライブカフェ", muni:"和歌山市新生町6-26", pref:"和歌山県", lat:34.222702, lng:135.186944, acc:"address", cat:"ライブハウス"},
   {song:"Desafinado（デサフィナード）", place:"ジャズ・ライブハウス", muni:"和歌山市紀三井寺807-2", pref:"和歌山県", lat:34.1907992, lng:135.1813250, acc:"address", cat:"ライブハウス"},
-  {song:"SHELTER", place:"ライブハウス", muni:"和歌山市中573-5 ふじと台ステーションビル エスタシオン西棟1F（和歌山大学前）", pref:"和歌山県", lat:34.2599719, lng:135.1425622, acc:"area", cat:"ライブハウス"},
-  {song:"museum cafe Vintage", place:"ミュージックカフェ", muni:"和歌山市北ノ新地2丁目33 北新地ビル1号館4F", pref:"和歌山県", lat:34.2322192, lng:135.1833464, acc:"area", cat:"カフェ"},
+  {song:"SHELTER", place:"ライブハウス", muni:"和歌山市中573-5 ふじと台ステーションビル エスタシオン西棟1F（和歌山大学前）", pref:"和歌山県", lat:34.2599719, lng:135.1425622, acc:"address", cat:"ライブハウス"},
+  {song:"museum cafe Vintage", place:"ミュージックカフェ", muni:"和歌山市北ノ新地2丁目33 北新地ビル1号館4F", pref:"和歌山県", lat:34.231986, lng:135.183652, acc:"address", cat:"カフェ"},
   {song:"クロスロード・レコード", place:"レコード店", muni:"和歌山市元寺町1丁目60 BBMビル1F", pref:"和歌山県", lat:34.2339969, lng:135.1772603, acc:"address", cat:"レコード・CD店"},
-  {song:"NeoGarataku（ネオガラタク）", place:"カフェ＆ライブバー", muni:"和歌山市岡織屋小路19 大野ビル1F（住所は概略）", pref:"和歌山県", lat:34.2334469, lng:135.1831381, acc:"area", cat:"カフェ"},
+  {song:"NeoGarataku（ネオガラタク）", place:"カフェ＆ライブバー", muni:"和歌山市岡織屋小路19 大野ビル1F", pref:"和歌山県", lat:34.233261, lng:135.183323, acc:"address", cat:"カフェ"},
   {song:"TimBar（ティムバー）", place:"DJバー・シーシャ", muni:"和歌山市吉田548 ニュー東和コーポ1F", pref:"和歌山県", lat:34.2341611, lng:135.1874206, acc:"address", cat:"バー"},
-  {song:"LURU HALL / LURU MUSIC", place:"CDショップ＆ホール", muni:"和歌山市狐島298-1 FOXYテラス2F", pref:"和歌山県", lat:34.2448794, lng:135.1502067, acc:"address", cat:"レコード・CD店"}
+  {song:"LURU HALL / LURU MUSIC", place:"CDショップ＆ホール", muni:"和歌山市狐島298-1 FOXYテラス2F", pref:"和歌山県", lat:34.2448794, lng:135.1502067, acc:"address", cat:"レコード・CD店"},
+  {song:"KAMOGO", place:"カフェ・交流拠点", muni:"海南市下津町方372-1", pref:"和歌山県", lat:34.1231519, lng:135.1503592, acc:"address", cat:"カフェ"},
+  {song:"浮草茶寮", place:"日本茶・環境音楽喫茶", muni:"有田郡湯浅町湯浅537-2", pref:"和歌山県", lat:34.0355486, lng:135.1756144, acc:"address", cat:"カフェ"}
 ];
 
 /* ===== イベントデータ（ベニューに紐づく開催予定・実績） ===== */
 var EVENTS = [
   {title:"あふりらんぽ ONI ライブ", venue:"BAR ZAPPA", date:"2026-11-28", time:"", note:"終了（2026-11-28 実施）"},
   {title:"F-TEST Newmoon Gathering DAY1", venue:"二ノ丸温泉", date:"2026-12-08", time:"終日", note:"湯浅町"},
-  {title:"F-TEST Newmoon Gathering DAY2", venue:"浮草茶寮", date:"2026-12-09", time:"終日", note:"会場はスポット未登録（湯浅町・住所未確認）"},
+  {title:"みかん援農参加者交流会", venue:"KAMOGO", date:"2026-12-08", time:"19:00–23:00", note:"海南市下津町・参加費1000円"},
+  {title:"F-TEST Newmoon Gathering DAY2", venue:"浮草茶寮", date:"2026-12-09", time:"終日", note:"湯浅町湯浅537-2"},
   {title:"F-TEST Newmoon Gathering DAY3", venue:"GOLDEN RIVER / THE LIVING ROOM / NOMCRAFT Brewing", date:"2026-12-10", time:"終日", note:"浄教寺と2会場。深夜アフターは Ujico"},
   {title:"Fin de Año", venue:"medaka noise", date:"2026-12-19", time:"21:00\u2013翌05:00", note:"和歌山市"}
 ];
@@ -453,7 +456,7 @@ function render(){
     list.appendChild(li);
   });
   document.getElementById("listCount").textContent =
-    "範囲内 " + inCount + " 件 ／ 全16件";
+    "範囲内 " + inCount + " 件 ／ 全18件";
 
   renderEvents();
   if (state.selected >= 0) renderDetail();
