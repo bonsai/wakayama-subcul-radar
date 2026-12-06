@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>徒歩RADAR — 和歌山駅・和歌山市中心から2km圏内10ベニュー</title>
+<title>徒歩RADAR — JR和歌山駅・和歌山市駅から2km圏内10ベニュー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -129,20 +129,20 @@
     <div class="topline">
       <h1>徒歩RADAR<span class="en">WALK RADAR · WAKAYAMA</span></h1>
     </div>
-    <p class="sub">JR和歌山駅と和歌山市中心（ぶらくり丁）の2中心から、直線2km圏内のベニュー10件。ベニューは駅の西側に集まるため、西側だけをクローズアップしています。点やリストをタップ／ホバーすると詳細が出ます。</p>
+    <p class="sub">JR和歌山駅と和歌山市駅の2つの駅を中心に、JR駅から直線2km圏内のベニュー10件。2つの駅のあいだをクローズアップしています。点やリストをタップ／ホバーすると詳細が出ます。</p>
     <div class="legend" aria-label="凡例">
       <span><i class="sw dot"></i>JR和歌山駅（美園町5-61）</span>
-      <span><i class="sw"></i>駅からの円＝0.5kmごと（実線）</span>
-      <span><i class="sw dia"></i>和歌山市中心＝ぶらくり丁（本町2-51付近）</span>
-      <span><i class="sw dash"></i>市中心からの円＝0.5kmごと（破線）</span>
+      <span><i class="sw"></i>JR駅からの円＝0.5kmごと（実線）</span>
+      <span><i class="sw dia"></i>和歌山市駅（東蔵前丁3-6）</span>
+      <span><i class="sw dash"></i>市駅からの円＝0.5kmごと（破線）</span>
     </div>
   </header>
 
   <div class="controls" role="group" aria-label="表示コントロール">
     <div class="ctl-group">
       <span class="ctl-label">リング</span>
-      <button type="button" class="chip" id="tglStation" aria-pressed="true">駅の円</button>
-      <button type="button" class="chip" id="tglCity" aria-pressed="true">市中心の円</button>
+      <button type="button" class="chip" id="tglStation" aria-pressed="true">JR駅の円</button>
+      <button type="button" class="chip" id="tglCity" aria-pressed="true">市駅の円</button>
       <button type="button" class="chip" id="tglSpokes" aria-pressed="true">方位線</button>
     </div>
     <div class="ctl-group">
@@ -157,7 +157,7 @@
   <div class="main">
     <div class="radar-card">
       <div class="radar-head"><span><b>RADAR</b> · WEST CLOSE-UP</span><span>SCALE 0.5km / RING</span></div>
-      <svg id="radar" viewBox="0 0 860 760" role="group" aria-label="和歌山駅を中心とした徒歩レーダー図"></svg>
+      <svg id="radar" viewBox="0 0 880 700" role="group" aria-label="JR和歌山駅と和歌山市駅を中心とした徒歩レーダー図"></svg>
     </div>
 
     <aside class="detail" id="detail" aria-live="polite">
@@ -168,7 +168,7 @@
         <div class="stat"><div class="k">直線距離（駅から）</div><div class="v">0<small> km</small></div></div>
         <div class="stat"><div class="k">徒歩時間（推定）</div><div class="v">—</div></div>
         <div class="stat"><div class="k">方位（駅から）</div><div class="v" style="font-size:16px">中心</div></div>
-        <div class="stat"><div class="k">市中心からの直線</div><div class="v">1.52<small> km</small></div></div>
+        <div class="stat"><div class="k">市駅からの直線</div><div class="v">2.27<small> km</small></div></div>
       </div>
       <p class="note" id="dNote">レーダー上の点、または下のリストを選ぶと、そのベニューの距離・徒歩時間・住所がここに出ます。BAR ZAPPAとmedaka noiseは今回の注目ベニューです。</p>
       <span id="dIg"></span>
@@ -196,7 +196,7 @@
   </section>
 
   <footer>
-    <p>※直線距離・方位は各住所のジオコードから和歌山駅（34.23205, 135.19109）を中心にハバーサイン式で計算。和歌山市中心はぶらくり丁（34.233908, 135.174576）。</p>
+    <p>※直線距離・方位は各住所のジオコードからJR和歌山駅（34.23205, 135.19109）を中心にハバーサイン式で計算。和歌山市駅は東蔵前丁3-6（34.2364333, 135.1669250）。</p>
     <p>※徒歩時間は推定：直線距離に迂回係数1.2–1.35を掛け、徒歩80m/分（時速4.8km）で換算。信号待ちは含みません。ルート実測ではありません。</p>
     <p>出典：和歌山サブカルレーダー（bonsai/wakayama-subcul-radar）のスポットデータ／画像版「徒歩RADAR」（2026-12-06）のSVGインタラクション版。</p>
   </footer>
@@ -206,20 +206,20 @@
 (function(){
   "use strict";
   var STATION = {lat:34.23205, lon:135.19109};
-  var CITY = {lat:34.233908, lon:135.174576};
+  var CITY = {lat:34.2364333, lon:135.1669250}; // Wakayamashi Station
 
   // name, address, lat, lon, color, highlight, tag position (absolute SVG coords, scattered, non-overlapping), instagram
   var VENUES = [
-    {name:"TimBar", addr:"和歌山市吉田548", lat:34.2341611, lon:135.1874206, color:"#96dca0", hi:false, tx:548, ty:240, anchor:"start", ig:null},
-    {name:"museum cafe Vintage", addr:"和歌山市北ノ新地2-33", lat:34.231986, lon:135.183652, color:"#dcb4ff", hi:false, tx:330, ty:418, anchor:"start", ig:null},
-    {name:"NeoGarataku", addr:"和歌山市岡織屋小路19", lat:34.233261, lon:135.183323, color:"#ffdc8c", hi:false, tx:520, ty:438, anchor:"start", ig:null},
-    {name:"Sound Toy Box", addr:"和歌山市新生町6-26", lat:34.222702, lon:135.186944, color:"#8cdce6", hi:false, tx:535, ty:543, anchor:"start", ig:null},
-    {name:"BAR ZAPPA", addr:"和歌山市北新5-91/93", lat:34.2349219, lon:135.1782075, color:"#ff966e", hi:true, tx:195, ty:268, anchor:"end", ig:null},
-    {name:"OLD TIME", addr:"和歌山市北新5-70", lat:34.2352608, lon:135.1778881, color:"#ffb4c8", hi:false, tx:195, ty:223, anchor:"end", ig:null},
-    {name:"クロスロード・レコード", addr:"和歌山市元寺町1-60", lat:34.2339969, lon:135.1772603, color:"#bee696", hi:false, tx:195, ty:313, anchor:"end", elbow:[255,272], ig:null},
-    {name:"CLUB GATE", addr:"和歌山市北新5-45", lat:34.2364719, lon:135.1777019, color:"#ffa0dc", hi:false, tx:195, ty:178, anchor:"end", ig:null},
-    {name:"LIVE SPACE MOMENTS", addr:"和歌山市米屋町3", lat:34.233565, lon:135.175483, color:"#a0c8ff", hi:false, tx:195, ty:358, anchor:"end", ig:null},
-    {name:"medaka noise", addr:"和歌山市元寺町4-5 黒岩ビル5F", lat:34.2386683, lon:135.1767075, color:"#6ebeff", hi:true, tx:315, ty:118, anchor:"start", ig:null}
+    {name:"TimBar", addr:"和歌山市吉田548", lat:34.2341611, lon:135.1874206, color:"#96dca0", hi:false, tx:610, ty:240, anchor:"start", ig:null},
+    {name:"museum cafe Vintage", addr:"和歌山市北ノ新地2-33", lat:34.231986, lon:135.183652, color:"#dcb4ff", hi:false, tx:535, ty:385, anchor:"start", ig:null},
+    {name:"NeoGarataku", addr:"和歌山市岡織屋小路19", lat:34.233261, lon:135.183323, color:"#ffdc8c", hi:false, tx:525, ty:330, anchor:"start", ig:null},
+    {name:"Sound Toy Box", addr:"和歌山市新生町6-26", lat:34.222702, lon:135.186944, color:"#8cdce6", hi:false, tx:600, ty:545, anchor:"start", ig:null},
+    {name:"BAR ZAPPA", addr:"和歌山市北新5-91/93", lat:34.2349219, lon:135.1782075, color:"#ff966e", hi:true, tx:415, ty:275, anchor:"start", ig:null},
+    {name:"OLD TIME", addr:"和歌山市北新5-70", lat:34.2352608, lon:135.1778881, color:"#ffb4c8", hi:false, tx:360, ty:235, anchor:"end", ig:null},
+    {name:"クロスロード・レコード", addr:"和歌山市元寺町1-60", lat:34.2339969, lon:135.1772603, color:"#bee696", hi:false, tx:350, ty:300, anchor:"end", ig:null},
+    {name:"CLUB GATE", addr:"和歌山市北新5-45", lat:34.2364719, lon:135.1777019, color:"#ffa0dc", hi:false, tx:360, ty:190, anchor:"end", ig:null},
+    {name:"LIVE SPACE MOMENTS", addr:"和歌山市米屋町3", lat:34.233565, lon:135.175483, color:"#a0c8ff", hi:false, tx:315, ty:345, anchor:"end", ig:null},
+    {name:"medaka noise", addr:"和歌山市元寺町4-5 黒岩ビル5F", lat:34.2386683, lon:135.1767075, color:"#6ebeff", hi:true, tx:380, ty:120, anchor:"start", ig:null}
   ];
 
   function haversine(a,b){
@@ -242,10 +242,11 @@
   var sorted = VENUES.slice().sort(function(a,b){return a.km-b.km;});
   sorted.forEach(function(v,i){ v.rank=i+1; });
 
-  // ---- geometry: close-up window west -1.70..east +0.70, north +1.05..south -1.35 (km from station)
-  var PLOT={x:210,y:90,size:560};
-  var SCALE=PLOT.size/2.40;
-  var OX=PLOT.x+1.70*SCALE, OY=PLOT.y+1.05*SCALE;
+  // ---- geometry: close-up window west -2.60..east +0.60, north +1.15..south -1.45
+  // (km from JR station; Wakayamashi Station sits 2.22km west, 0.49km north)
+  var PLOT={x:70,y:60,w:736,h:598};
+  var SCALE=230;
+  var OX=PLOT.x+2.60*SCALE, OY=PLOT.y+1.15*SCALE;
   function xy(km,brg){ var a=brg*Math.PI/180; return [OX+SCALE*km*Math.sin(a), OY-SCALE*km*Math.cos(a)]; }
   var cityR=haversine(STATION,CITY), cityXY=xy(cityR.km,cityR.brg);
   VENUES.forEach(function(v){ var p=xy(v.km,v.brg); v.x=p[0]; v.y=p[1]; });
@@ -264,13 +265,13 @@
   var svg=document.getElementById("radar");
   var defs=el("defs",{},svg);
   var clip=el("clipPath",{id:"plotclip"},defs);
-  el("rect",{x:PLOT.x,y:PLOT.y,width:PLOT.size,height:PLOT.size},clip);
+  el("rect",{x:PLOT.x,y:PLOT.y,width:PLOT.w,height:PLOT.h},clip);
 
   var plot=el("g",{"clip-path":"url(#plotclip)"},svg);
   // quadrant shading
   el("rect",{x:PLOT.x,y:PLOT.y,width:OX-PLOT.x,height:OY-PLOT.y,fill:"rgba(64,180,140,.13)"},plot);
-  el("rect",{x:PLOT.x,y:OY,width:OX-PLOT.x,height:PLOT.y+PLOT.size-OY,fill:"rgba(70,150,190,.09)"},plot);
-  el("rect",{x:PLOT.x,y:PLOT.y,width:PLOT.size,height:PLOT.size,fill:"none"},plot);
+  el("rect",{x:PLOT.x,y:OY,width:OX-PLOT.x,height:PLOT.y+PLOT.h-OY,fill:"rgba(70,150,190,.09)"},plot);
+  el("rect",{x:PLOT.x,y:PLOT.y,width:PLOT.w,height:PLOT.h,fill:"none"},plot);
 
   // spokes
   var gSpokes=el("g",{id:"gSpokes"},plot);
@@ -283,28 +284,27 @@
   [0.5,1.0,1.5,2.0].forEach(function(km){
     el("circle",{cx:OX,cy:OY,r:SCALE*km,fill:"none",stroke:"#3d7a72","stroke-width":km===2?2:1.4},gStation);
   });
-  // city rings (dashed)
+  // Wakayamashi Station rings (dashed)
   var gCity=el("g",{id:"gCity"},plot);
   [0.5,1.0,1.5,2.0].forEach(function(km){
     el("circle",{cx:cityXY[0],cy:cityXY[1],r:SCALE*km,fill:"none",stroke:"#ff6ebe","stroke-width":1.6,"stroke-dasharray":"7 6",opacity:.85},gCity);
   });
   // axes
-  el("line",{x1:OX,y1:PLOT.y,x2:OX,y2:PLOT.y+PLOT.size,stroke:"#3d7a72","stroke-width":1.6},plot);
-  el("line",{x1:PLOT.x,y1:OY,x2:PLOT.x+PLOT.size,y2:OY,stroke:"#3d7a72","stroke-width":1.6},plot);
+  el("line",{x1:OX,y1:PLOT.y,x2:OX,y2:PLOT.y+PLOT.h,stroke:"#3d7a72","stroke-width":1.6},plot);
+  el("line",{x1:PLOT.x,y1:OY,x2:PLOT.x+PLOT.w,y2:OY,stroke:"#3d7a72","stroke-width":1.6},plot);
 
   // ring labels (unclipped layer)
   var labels=el("g",{fill:"#8fa8a0","font-size":12,"font-family":"'JetBrains Mono',monospace"},svg);
   [0.5,1.0].forEach(function(km){ txt(labels,OX-8,OY-SCALE*km-5,km.toFixed(1)+"km",{"text-anchor":"end"}); });
-  txt(labels,OX-SCALE*0.5,OY-13,"0.5km",{"text-anchor":"middle"});
   [1.0,1.5].forEach(function(km){ txt(labels,OX-SCALE*km,OY+24,km.toFixed(1)+"km",{"text-anchor":"middle"}); });
   txt(labels,OX+10,PLOT.y+18,"N",{fill:"#cfe3dc","font-size":17,"font-weight":"700"});
-  txt(labels,PLOT.x+8,OY-10,"W",{fill:"#cfe3dc","font-size":17,"font-weight":"700"});
+  txt(labels,PLOT.x+10,PLOT.y+PLOT.h-16,"W",{fill:"#cfe3dc","font-size":17,"font-weight":"700"});
   txt(labels,PLOT.x+12,PLOT.y+24,"北西象限",{fill:"#7fd4b2","font-size":13,"font-weight":"700","font-family":"'Noto Sans JP',sans-serif"});
   var cityLbl=el("g",{id:"gCityLbl"},svg);
-  txt(cityLbl,cityXY[0]+6,cityXY[1]+SCALE*0.5+13,"市中心 0.5km",{fill:"#ff6ebe","font-size":11,"font-family":"'JetBrains Mono',monospace"});
-  txt(cityLbl,cityXY[0]+6,cityXY[1]+SCALE*1.0+16,"市中心 1.0km",{fill:"#ff6ebe","font-size":11,"font-family":"'JetBrains Mono',monospace"});
+  txt(cityLbl,cityXY[0]+6,cityXY[1]-SCALE*0.5-6,"市駅 0.5km",{fill:"#ff6ebe","font-size":11,"font-family":"'JetBrains Mono',monospace"});
+  txt(cityLbl,cityXY[0]+6,cityXY[1]+SCALE*1.0+16,"市駅 1.0km",{fill:"#ff6ebe","font-size":11,"font-family":"'JetBrains Mono',monospace"});
 
-  el("rect",{x:PLOT.x,y:PLOT.y,width:PLOT.size,height:PLOT.size,fill:"none",stroke:"#3d7a72","stroke-width":2},svg);
+  el("rect",{x:PLOT.x,y:PLOT.y,width:PLOT.w,height:PLOT.h,fill:"none",stroke:"#3d7a72","stroke-width":2},svg);
 
   // leader lines + tags + dots
   var gLeaders=el("g",{},svg), gTags=el("g",{},svg), gDots=el("g",{},svg);
@@ -334,11 +334,11 @@
   // centres
   var gC=el("g",{},svg);
   el("circle",{cx:OX,cy:OY,r:9,fill:"#ffc440",stroke:"#0a151c","stroke-width":2.5},gC);
-  txt(gC,OX+16,OY+5,"和歌山駅",{fill:"#ffc440","font-size":15,"font-weight":"900","font-family":"'Noto Sans JP',sans-serif"}).setAttribute("style","paint-order:stroke;stroke:#0a151c;stroke-width:4px");
+  txt(gC,OX+16,OY+5,"JR和歌山駅",{fill:"#ffc440","font-size":15,"font-weight":"900","font-family":"'Noto Sans JP',sans-serif"}).setAttribute("style","paint-order:stroke;stroke:#0a151c;stroke-width:4px");
   var cx=cityXY[0], cy=cityXY[1];
-  el("line",{x1:201,y1:416,x2:cx,y2:cy,stroke:"#ff6ebe","stroke-width":1.4,opacity:.7},gLeaders);
+  el("line",{x1:150,y1:196,x2:cx,y2:cy,stroke:"#ff6ebe","stroke-width":1.4,opacity:.7},gLeaders);
   el("polygon",{points:(cx)+","+(cy-11)+" "+(cx+11)+","+cy+" "+cx+","+(cy+11)+" "+(cx-11)+","+cy,fill:"#ff6ebe",stroke:"#0a151c","stroke-width":2},gC);
-  txt(gC,195,420,"和歌山市中心（ぶらくり丁）",{fill:"#ff6ebe","font-size":13,"font-weight":"700","text-anchor":"end","font-family":"'Noto Sans JP',sans-serif"}).setAttribute("style","paint-order:stroke;stroke:#0a151c;stroke-width:4px");
+  txt(gC,80,192,"和歌山市駅",{fill:"#ff6ebe","font-size":13,"font-weight":"700","text-anchor":"start","font-family":"'Noto Sans JP',sans-serif"}).setAttribute("style","paint-order:stroke;stroke:#0a151c;stroke-width:4px");
 
   // ---- detail panel ----
   var dKicker=document.getElementById("dKicker"), dName=document.getElementById("dName"),
@@ -357,7 +357,7 @@
       stat("直線距離（駅から）", v.km.toFixed(2)+'<small> km</small>') +
       stat("徒歩時間（推定）", "約"+Math.round(v.mlo)+"–"+Math.round(v.mhi)+'<small> 分</small>') +
       stat("方位（駅から）", '<span style="font-size:16px">'+compass(v.brg)+" "+Math.round(v.brg)+"°</span>") +
-      stat("市中心からの直線", v.cityKm.toFixed(2)+'<small> km</small>');
+      stat("市駅からの直線", v.cityKm.toFixed(2)+'<small> km</small>');
     dNote.textContent = v.hi
       ? "今回の注目ベニュー。徒歩推定は直線距離×1.2–1.35 ÷ 80m/分で、信号待ちを含みません。"
       : "徒歩推定は直線距離×1.2–1.35 ÷ 80m/分で、信号待ちを含みません。ルート実測ではありません。";
