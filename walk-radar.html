@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>徒歩RADAR — 和歌山駅・和歌山市中心から2km圏内10ベニュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9efec; --surface:#f7f9f7; --surface2:#ffffff;
+    --ink:#12211d; --muted:#5a6d66; --line:#c9d6d0;
+    --amber:#b97f0e; --magenta:#c2187a; --teal:#0f766e;
+    --radar-bg:#0a151c; --radar-panel:#101f28;
+    --chip-bg:#ffffff; --chip-on:#12211d; --chip-on-ink:#f5f7f5;
+    --focus:#ffbf3f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#070d11; --surface:#0d181f; --surface2:#12222b;
+      --ink:#e8f2ee; --muted:#9db4ac; --line:#243943;
+      --amber:#ffc440; --magenta:#ff6ebe; --teal:#2dd4bf;
+      --chip-bg:#12222b; --chip-on:#ffc440; --chip-on-ink:#1a1405;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  button,[role="button"]{min-height:36px}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+  /* header */
+  header.top{padding:6px 2px 14px;border-bottom:2px solid var(--ink)}
+  .topline{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px}
+  h1{font-size:clamp(30px,5.5vw,46px);font-weight:900;letter-spacing:.04em;margin:0;line-height:1.1}
+  h1 .en{font-family:"JetBrains Mono",monospace;font-size:.42em;letter-spacing:.18em;color:var(--muted);font-weight:700;vertical-align:.35em;margin-left:.5em}
+  .sub{color:var(--muted);font-size:14.5px;margin:8px 0 0;max-width:62em}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:22px;height:0;border-top:3px solid var(--amber);display:inline-block}
+  .sw.dash{border-top:3px dashed var(--magenta)}
+  .sw.dot{width:11px;height:11px;border-radius:50%;background:var(--amber);border:none}
+  .sw.dia{width:11px;height:11px;background:var(--magenta);transform:rotate(45deg);border:none;border-radius:2px}
+  /* controls */
+  .controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;padding:14px 0 4px}
+  .ctl-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ctl-label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+  .chip{
+    appearance:none;border:1.5px solid var(--line);background:var(--chip-bg);color:var(--ink);
+    border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+  .chip:focus-visible,.venue-dot:focus-visible,.vrow:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  /* layout */
+  .main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:18px;margin-top:12px;align-items:start}
+  @media (max-width:860px){.main{grid-template-columns:1fr}}
+  .radar-card{background:var(--radar-bg);border-radius:14px;padding:12px 12px 8px;box-shadow:0 10px 30px rgba(6,20,16,.25)}
+  .radar-head{display:flex;justify-content:space-between;align-items:center;color:#9db4ac;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.12em;padding:2px 6px 8px}
+  .radar-head b{color:#e8f2ee}
+  svg#radar{width:100%;height:auto;display:block}
+  .venue-dot{cursor:pointer}
+  .venue-dot circle.core{stroke:#0a151c;stroke-width:2.5}
+  .venue-dot:hover circle.core,.venue-dot:focus-visible circle.core{stroke:#ffffff;stroke-width:3.5}
+  .venue-dot.active circle.core{stroke:#ffffff;stroke-width:3.5}
+  .venue-dot.dim,.tag.dim{opacity:.18}
+  .tag{pointer-events:none}
+  /* detail panel */
+  .detail{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:18px 18px 14px;position:sticky;top:12px}
+  @media (max-width:860px){.detail{position:static}}
+  .detail .kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--muted)}
+  .detail h2{font-size:24px;font-weight:900;margin:6px 0 2px;line-height:1.25}
+  .detail .addr{color:var(--muted);font-size:14px;margin:0}
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+  .stat .v{font-size:21px;font-weight:900;font-family:"JetBrains Mono",monospace;margin-top:2px}
+  .stat .v small{font-size:12px;font-family:"Noto Sans JP",sans-serif;font-weight:700;color:var(--muted)}
+  .detail .note{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .detail a.ig{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;color:var(--magenta);text-decoration:none;border:1.5px solid var(--magenta);padding:8px 14px;border-radius:999px;min-height:36px}
+  .detail a.ig:hover{text-decoration:underline}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--amber);color:#1a1405;margin-left:8px;vertical-align:3px}
+  /* list */
+  section.list{margin-top:26px}
+  section.list h2,section.out h2{font-size:19px;font-weight:900;margin:0 0 4px}
+  section.list p.hint,section.out p.hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .vlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:700px){.vlist{grid-template-columns:1fr}}
+  .vrow{
+    display:flex;gap:12px;align-items:center;text-align:left;width:100%;
+    background:var(--surface2);border:1.5px solid var(--line);border-radius:10px;
+    padding:10px 14px;font:inherit;color:var(--ink);cursor:pointer;
+  }
+  .vrow:hover{border-color:var(--teal)}
+  .vrow.active{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .vrow .rank{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--muted);font-size:13px;width:1.6em;text-align:right;flex:none}
+  .vrow .cdot{width:13px;height:13px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.25)}
+  .vrow .nm{font-weight:700;font-size:15px;line-height:1.3}
+  .vrow .meta{color:var(--muted);font-size:12.5px}
+  .vrow .walk{margin-left:auto;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;white-space:nowrap;text-align:right}
+  .vrow .walk small{display:block;font-family:"Noto Sans JP",sans-serif;font-weight:500;color:var(--muted);font-size:11px}
+  .vrow.dim{opacity:.35}
+  /* out of range */
+  section.out{margin-top:28px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+  section.out ul{margin:6px 0;padding-left:1.2em;font-size:14px}
+  section.out li{margin:4px 0}
+  section.out a{color:var(--magenta);font-weight:700;text-decoration:none}
+  section.out a:hover{text-decoration:underline}
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.5px}
+  footer p{margin:4px 0}
+  @media print{
+    body{background:#fff}
+    .controls,.detail a.ig{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .main{grid-template-columns:1.4fr .8fr}
+    @page{size:A4 landscape;margin:10mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="topline">
+      <h1>徒歩RADAR<span class="en">WALK RADAR · WAKAYAMA</span></h1>
+    </div>
+    <p class="sub">JR和歌山駅と和歌山市中心（ぶらくり丁）の2中心から、直線2km圏内のベニュー10件。ベニューは駅の西側に集まるため、西側だけをクローズアップしています。点やリストをタップ／ホバーすると詳細が出ます。</p>
+    <div class="legend" aria-label="凡例">
+      <span><i class="sw dot"></i>JR和歌山駅（美園町5-61）</span>
+      <span><i class="sw"></i>駅からの円＝0.5kmごと（実線）</span>
+      <span><i class="sw dia"></i>和歌山市中心＝ぶらくり丁（本町2-51付近）</span>
+      <span><i class="sw dash"></i>市中心からの円＝0.5kmごと（破線）</span>
+    </div>
+  </header>
+
+  <div class="controls" role="group" aria-label="表示コントロール">
+    <div class="ctl-group">
+      <span class="ctl-label">リング</span>
+      <button type="button" class="chip" id="tglStation" aria-pressed="true">駅の円</button>
+      <button type="button" class="chip" id="tglCity" aria-pressed="true">市中心の円</button>
+      <button type="button" class="chip" id="tglSpokes" aria-pressed="true">方位線</button>
+    </div>
+    <div class="ctl-group">
+      <span class="ctl-label">距離で絞る</span>
+      <button type="button" class="chip range" data-max="99" aria-pressed="true">すべて</button>
+      <button type="button" class="chip range" data-max="1.0" aria-pressed="false">〜1.0km</button>
+      <button type="button" class="chip range" data-max="1.3" aria-pressed="false">〜1.3km</button>
+      <button type="button" class="chip range" data-max="1.55" aria-pressed="false">〜1.55km</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="radar-card">
+      <div class="radar-head"><span><b>RADAR</b> · WEST CLOSE-UP</span><span>SCALE 0.5km / RING</span></div>
+      <svg id="radar" viewBox="0 0 860 760" role="group" aria-label="和歌山駅を中心とした徒歩レーダー図"></svg>
+    </div>
+
+    <aside class="detail" id="detail" aria-live="polite">
+      <div class="kicker" id="dKicker">CENTER 01</div>
+      <h2 id="dName">JR和歌山駅</h2>
+      <p class="addr" id="dAddr">和歌山市美園町5-61</p>
+      <div class="statgrid" id="dStats">
+        <div class="stat"><div class="k">直線距離（駅から）</div><div class="v">0<small> km</small></div></div>
+        <div class="stat"><div class="k">徒歩時間（推定）</div><div class="v">—</div></div>
+        <div class="stat"><div class="k">方位（駅から）</div><div class="v" style="font-size:16px">中心</div></div>
+        <div class="stat"><div class="k">市中心からの直線</div><div class="v">1.52<small> km</small></div></div>
+      </div>
+      <p class="note" id="dNote">レーダー上の点、または下のリストを選ぶと、そのベニューの距離・徒歩時間・住所がここに出ます。BAR ZAPPAとmedaka noiseは今回の注目ベニューです。</p>
+      <span id="dIg"></span>
+    </aside>
+  </div>
+
+  <section class="list" aria-label="ベニュー一覧">
+    <h2>2km圏内・近い順（徒歩推定）</h2>
+    <p class="hint">行を選ぶとレーダーと詳細が連動します。</p>
+    <div class="vlist" id="vlist"></div>
+  </section>
+
+  <section class="out" aria-label="範囲外のベニュー">
+    <h2>範囲外（注記のみ）</h2>
+    <p class="hint">2kmを超えるためレーダーには載せていません。</p>
+    <ul>
+      <li><b>2km超・和歌山市内：</b>LURU HALL 直線4.0km／Desafinado 4.7km／SHELTER 5.4km</li>
+      <li><b>市外：</b>KAMOGO 12.7km／GOLDEN RIVER・浄教寺 約17.6km／浮草茶寮 21.9km／二ノ丸温泉 24.3km</li>
+      <li><b>Instagram（範囲外ベニュー）：</b>
+        浮草茶寮 <a href="https://www.instagram.com/ukikusa_saryo" target="_blank" rel="noopener">@ukikusa_saryo</a>／
+        二ノ丸温泉 <a href="https://www.instagram.com/ninomaruonsen" target="_blank" rel="noopener">@ninomaruonsen</a>／
+        GOLDEN RIVER <a href="https://www.instagram.com/goldenriver01" target="_blank" rel="noopener">@goldenriver01</a>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>※直線距離・方位は各住所のジオコードから和歌山駅（34.23205, 135.19109）を中心にハバーサイン式で計算。和歌山市中心はぶらくり丁（34.233908, 135.174576）。</p>
+    <p>※徒歩時間は推定：直線距離に迂回係数1.2–1.35を掛け、徒歩80m/分（時速4.8km）で換算。信号待ちは含みません。ルート実測ではありません。</p>
+    <p>出典：和歌山サブカルレーダー（bonsai/wakayama-subcul-radar）のスポットデータ／画像版「徒歩RADAR」（2026-12-06）のSVGインタラクション版。</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var STATION = {lat:34.23205, lon:135.19109};
+  var CITY = {lat:34.233908, lon:135.174576};
+
+  // name, address, lat, lon, color, highlight, tag position (absolute SVG coords, scattered, non-overlapping), instagram
+  var VENUES = [
+    {name:"TimBar", addr:"和歌山市吉田548", lat:34.2341611, lon:135.1874206, color:"#96dca0", hi:false, tx:548, ty:240, anchor:"start", ig:null},
+    {name:"museum cafe Vintage", addr:"和歌山市北ノ新地2-33", lat:34.231986, lon:135.183652, color:"#dcb4ff", hi:false, tx:330, ty:418, anchor:"start", ig:null},
+    {name:"NeoGarataku", addr:"和歌山市岡織屋小路19", lat:34.233261, lon:135.183323, color:"#ffdc8c", hi:false, tx:520, ty:438, anchor:"start", ig:null},
+    {name:"Sound Toy Box", addr:"和歌山市新生町6-26", lat:34.222702, lon:135.186944, color:"#8cdce6", hi:false, tx:535, ty:543, anchor:"start", ig:null},
+    {name:"BAR ZAPPA", addr:"和歌山市北新5-91/93", lat:34.2349219, lon:135.1782075, color:"#ff966e", hi:true, tx:195, ty:268, anchor:"end", ig:null},
+    {name:"OLD TIME", addr:"和歌山市北新5-70", lat:34.2352608, lon:135.1778881, color:"#ffb4c8", hi:false, tx:195, ty:223, anchor:"end", ig:null},
+    {name:"クロスロード・レコード", addr:"和歌山市元寺町1-60", lat:34.2339969, lon:135.1772603, color:"#bee696", hi:false, tx:195, ty:313, anchor:"end", elbow:[255,272], ig:null},
+    {name:"CLUB GATE", addr:"和歌山市北新5-45", lat:34.2364719, lon:135.1777019, color:"#ffa0dc", hi:false, tx:195, ty:178, anchor:"end", ig:null},
+    {name:"LIVE SPACE MOMENTS", addr:"和歌山市米屋町3", lat:34.233565, lon:135.175483, color:"#a0c8ff", hi:false, tx:195, ty:358, anchor:"end", ig:null},
+    {name:"medaka noise", addr:"和歌山市元寺町4-5 黒岩ビル5F", lat:34.2386683, lon:135.1767075, color:"#6ebeff", hi:true, tx:315, ty:118, anchor:"start", ig:null}
+  ];
+
+  function haversine(a,b){
+    var R=6371.0088, la1=a.lat*Math.PI/180, lo1=a.lon*Math.PI/180, la2=b.lat*Math.PI/180, lo2=b.lon*Math.PI/180;
+    var d=2*R*Math.asin(Math.sqrt(Math.pow(Math.sin((la2-la1)/2),2)+Math.cos(la1)*Math.cos(la2)*Math.pow(Math.sin((lo2-lo1)/2),2)));
+    var y=Math.sin(lo2-lo1)*Math.cos(la2);
+    var x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(lo2-lo1);
+    var brg=(Math.atan2(y,x)*180/Math.PI+360)%360;
+    return {km:d, brg:brg};
+  }
+  function compass(brg){
+    var dirs=["北","北北東","北東","東北東","東","東南東","南東","南南東","南","南南西","南西","西南西","西","西北西","北西","北北西"];
+    return dirs[Math.round(brg/22.5)%16];
+  }
+  VENUES.forEach(function(v){
+    var r=haversine(STATION,v); v.km=r.km; v.brg=r.brg;
+    v.mlo=v.km*1.2*1000/80; v.mhi=v.km*1.35*1000/80;
+    var rc=haversine(CITY,v); v.cityKm=rc.km;
+  });
+  var sorted = VENUES.slice().sort(function(a,b){return a.km-b.km;});
+  sorted.forEach(function(v,i){ v.rank=i+1; });
+
+  // ---- geometry: close-up window west -1.70..east +0.70, north +1.05..south -1.35 (km from station)
+  var PLOT={x:210,y:90,size:560};
+  var SCALE=PLOT.size/2.40;
+  var OX=PLOT.x+1.70*SCALE, OY=PLOT.y+1.05*SCALE;
+  function xy(km,brg){ var a=brg*Math.PI/180; return [OX+SCALE*km*Math.sin(a), OY-SCALE*km*Math.cos(a)]; }
+  var cityR=haversine(STATION,CITY), cityXY=xy(cityR.km,cityR.brg);
+  VENUES.forEach(function(v){ var p=xy(v.km,v.brg); v.x=p[0]; v.y=p[1]; });
+
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,parent){
+    var e=document.createElementNS(NS,tag);
+    for(var k in attrs) e.setAttribute(k,attrs[k]);
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent,x,y,str,attrs){
+    var t=el("text",Object.assign({x:x,y:y},attrs||{}),parent);
+    t.textContent=str; return t;
+  }
+  var svg=document.getElementById("radar");
+  var defs=el("defs",{},svg);
+  var clip=el("clipPath",{id:"plotclip"},defs);
+  el("rect",{x:PLOT.x,y:PLOT.y,width:PLOT.size,height:PLOT.size},clip);
+
+  var plot=el("g",{"clip-path":"url(#plotclip)"},svg);
+  // quadrant shading
+  el("rect",{x:PLOT.x,y:PLOT.y,width:OX-PLOT.x,height:OY-PLOT.y,fill:"rgba(64,180,140,.13)"},plot);
+  el("rect",{x:PLOT.x,y:OY,width:OX-PLOT.x,height:PLOT.y+PLOT.size-OY,fill:"rgba(70,150,190,.09)"},plot);
+  el("rect",{x:PLOT.x,y:PLOT.y,width:PLOT.size,height:PLOT.size,fill:"none"},plot);
+
+  // spokes
+  var gSpokes=el("g",{id:"gSpokes"},plot);
+  for(var deg=0;deg<360;deg+=30){
+    var p=xy(2.05,deg);
+    el("line",{x1:OX,y1:OY,x2:p[0],y2:p[1],stroke:"#1d3a40","stroke-width":1},gSpokes);
+  }
+  // station rings
+  var gStation=el("g",{id:"gStation"},plot);
+  [0.5,1.0,1.5,2.0].forEach(function(km){
+    el("circle",{cx:OX,cy:OY,r:SCALE*km,fill:"none",stroke:"#3d7a72","stroke-width":km===2?2:1.4},gStation);
+  });
+  // city rings (dashed)
+  var gCity=el("g",{id:"gCity"},plot);
+  [0.5,1.0,1.5,2.0].forEach(function(km){
+    el("circle",{cx:cityXY[0],cy:cityXY[1],r:SCALE*km,fill:"none",stroke:"#ff6ebe","stroke-width":1.6,"stroke-dasharray":"7 6",opacity:.85},gCity);
+  });
+  // axes
+  el("line",{x1:OX,y1:PLOT.y,x2:OX,y2:PLOT.y+PLOT.size,stroke:"#3d7a72","stroke-width":1.6},plot);
+  el("line",{x1:PLOT.x,y1:OY,x2:PLOT.x+PLOT.size,y2:OY,stroke:"#3d7a72","stroke-width":1.6},plot);
+
+  // ring labels (unclipped layer)
+  var labels=el("g",{fill:"#8fa8a0","font-size":12,"font-family":"'JetBrains Mono',monospace"},svg);
+  [0.5,1.0].forEach(function(km){ txt(labels,OX-8,OY-SCALE*km-5,km.toFixed(1)+"km",{"text-anchor":"end"}); });
+  txt(labels,OX-SCALE*0.5,OY-13,"0.5km",{"text-anchor":"middle"});
+  [1.0,1.5].forEach(function(km){ txt(labels,OX-SCALE*km,OY+24,km.toFixed(1)+"km",{"text-anchor":"middle"}); });
+  txt(labels,OX+10,PLOT.y+18,"N",{fill:"#cfe3dc","font-size":17,"font-weight":"700"});
+  txt(labels,PLOT.x+8,OY-10,"W",{fill:"#cfe3dc","font-size":17,"font-weight":"700"});
+  txt(labels,PLOT.x+12,PLOT.y+24,"北西象限",{fill:"#7fd4b2","font-size":13,"font-weight":"700","font-family":"'Noto Sans JP',sans-serif"});
+  var cityLbl=el("g",{id:"gCityLbl"},svg);
+  txt(cityLbl,cityXY[0]+6,cityXY[1]+SCALE*0.5+13,"市中心 0.5km",{fill:"#ff6ebe","font-size":11,"font-family":"'JetBrains Mono',monospace"});
+  txt(cityLbl,cityXY[0]+6,cityXY[1]+SCALE*1.0+16,"市中心 1.0km",{fill:"#ff6ebe","font-size":11,"font-family":"'JetBrains Mono',monospace"});
+
+  el("rect",{x:PLOT.x,y:PLOT.y,width:PLOT.size,height:PLOT.size,fill:"none",stroke:"#3d7a72","stroke-width":2},svg);
+
+  // leader lines + tags + dots
+  var gLeaders=el("g",{},svg), gTags=el("g",{},svg), gDots=el("g",{},svg);
+  var dotEls={}, tagEls={};
+  VENUES.slice().sort(function(a,b){return (a.hi?1:0)-(b.hi?1:0);}).forEach(function(v){
+    var anchor=v.anchor||"start";
+    var tx=v.tx, ty=v.ty;
+    var lx = anchor==="end" ? tx+6 : tx-6;
+    if(v.elbow){
+      el("polyline",{points:lx+","+(ty-4)+" "+v.elbow[0]+","+v.elbow[1]+" "+v.x+","+v.y,fill:"none",stroke:v.color,"stroke-width":1.4,opacity:.75},gLeaders).setAttribute("data-for",v.name);
+    } else {
+      el("line",{x1:lx,y1:ty-4,x2:v.x,y2:v.y,stroke:v.color,"stroke-width":1.4,opacity:.75},gLeaders).setAttribute("data-for",v.name);
+    }
+    var tg=el("g",{class:"tag"},gTags); tg.setAttribute("data-for",v.name);
+    var t1=txt(tg,tx,ty,v.name,{fill:"#eef6f2","font-size":v.hi?15:13.5,"font-weight":"700","text-anchor":anchor,"font-family":"'Noto Sans JP',sans-serif"});
+    t1.setAttribute("style","paint-order:stroke;stroke:#0a151c;stroke-width:4px");
+    var t2=txt(tg,tx,ty+16,"直線"+v.km.toFixed(2)+"km・徒歩 約"+Math.round(v.mlo)+"–"+Math.round(v.mhi)+"分",{fill:v.color,"font-size":11,"text-anchor":anchor,"font-family":"'Noto Sans JP',sans-serif"});
+    t2.setAttribute("style","paint-order:stroke;stroke:#0a151c;stroke-width:3.5px");
+    tagEls[v.name]=tg;
+
+    var g=el("g",{class:"venue-dot",tabindex:"0",role:"button","aria-label":v.name+" の詳細を表示"},gDots);
+    g.setAttribute("data-name",v.name);
+    el("circle",{class:"core",cx:v.x,cy:v.y,r:v.hi?8.5:7,fill:v.color},g);
+    dotEls[v.name]=g;
+  });
+
+  // centres
+  var gC=el("g",{},svg);
+  el("circle",{cx:OX,cy:OY,r:9,fill:"#ffc440",stroke:"#0a151c","stroke-width":2.5},gC);
+  txt(gC,OX+16,OY+5,"和歌山駅",{fill:"#ffc440","font-size":15,"font-weight":"900","font-family":"'Noto Sans JP',sans-serif"}).setAttribute("style","paint-order:stroke;stroke:#0a151c;stroke-width:4px");
+  var cx=cityXY[0], cy=cityXY[1];
+  el("line",{x1:201,y1:416,x2:cx,y2:cy,stroke:"#ff6ebe","stroke-width":1.4,opacity:.7},gLeaders);
+  el("polygon",{points:(cx)+","+(cy-11)+" "+(cx+11)+","+cy+" "+cx+","+(cy+11)+" "+(cx-11)+","+cy,fill:"#ff6ebe",stroke:"#0a151c","stroke-width":2},gC);
+  txt(gC,195,420,"和歌山市中心（ぶらくり丁）",{fill:"#ff6ebe","font-size":13,"font-weight":"700","text-anchor":"end","font-family":"'Noto Sans JP',sans-serif"}).setAttribute("style","paint-order:stroke;stroke:#0a151c;stroke-width:4px");
+
+  // ---- detail panel ----
+  var dKicker=document.getElementById("dKicker"), dName=document.getElementById("dName"),
+      dAddr=document.getElementById("dAddr"), dStats=document.getElementById("dStats"),
+      dNote=document.getElementById("dNote"), dIg=document.getElementById("dIg");
+  var activeName=null;
+  function stat(k,vhtml){ return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+vhtml+'</div></div>'; }
+  function select(v,scrollList){
+    activeName=v.name;
+    Object.keys(dotEls).forEach(function(n){ dotEls[n].classList.toggle("active",n===v.name); });
+    document.querySelectorAll(".vrow").forEach(function(r){ r.classList.toggle("active",r.getAttribute("data-name")===v.name); });
+    dKicker.textContent="VENUE "+String(v.rank).padStart(2,"0")+" / 10 ・ 駅から"+compass(v.brg);
+    dName.innerHTML=v.name+(v.hi?'<span class="badge">注目</span>':"");
+    dAddr.textContent="和歌山県"+(v.addr.indexOf("和歌山市")===0?v.addr:"和歌山市"+v.addr);
+    dStats.innerHTML =
+      stat("直線距離（駅から）", v.km.toFixed(2)+'<small> km</small>') +
+      stat("徒歩時間（推定）", "約"+Math.round(v.mlo)+"–"+Math.round(v.mhi)+'<small> 分</small>') +
+      stat("方位（駅から）", '<span style="font-size:16px">'+compass(v.brg)+" "+Math.round(v.brg)+"°</span>") +
+      stat("市中心からの直線", v.cityKm.toFixed(2)+'<small> km</small>');
+    dNote.textContent = v.hi
+      ? "今回の注目ベニュー。徒歩推定は直線距離×1.2–1.35 ÷ 80m/分で、信号待ちを含みません。"
+      : "徒歩推定は直線距離×1.2–1.35 ÷ 80m/分で、信号待ちを含みません。ルート実測ではありません。";
+    dIg.innerHTML = v.ig
+      ? '<a class="ig" href="'+v.ig+'" target="_blank" rel="noopener">Instagram '+v.ig.replace("https://www.instagram.com/","@")+'</a>'
+      : "";
+    if(scrollList){
+      var row=document.querySelector('.vrow[data-name="'+v.name+'"]');
+      if(row) row.scrollIntoView({block:"nearest",behavior:"smooth"});
+    }
+  }
+  Object.keys(dotEls).forEach(function(n){
+    var v=VENUES.filter(function(x){return x.name===n;})[0];
+    var g=dotEls[n];
+    g.addEventListener("mouseenter",function(){ select(v,false); });
+    g.addEventListener("focus",function(){ select(v,false); });
+    g.addEventListener("click",function(){ select(v,true); });
+    g.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(v,true); } });
+  });
+
+  // ---- list ----
+  var vlist=document.getElementById("vlist");
+  sorted.forEach(function(v){
+    var b=document.createElement("button");
+    b.type="button"; b.className="vrow"; b.setAttribute("data-name",v.name);
+    b.setAttribute("data-km",v.km);
+    b.innerHTML='<span class="rank">'+v.rank+'</span><span class="cdot" style="background:'+v.color+'"></span>'+
+      '<span><span class="nm">'+v.name+(v.hi?' <span class="badge">注目</span>':"")+'</span><br><span class="meta">'+v.addr+' ・ 直線'+v.km.toFixed(2)+'km ・ '+compass(v.brg)+'</span></span>'+
+      '<span class="walk">約'+Math.round(v.mlo)+"–"+Math.round(v.mhi)+'分<small>徒歩推定</small></span>';
+    b.addEventListener("click",function(){ select(v,false); document.getElementById("detail").scrollIntoView({block:"nearest",behavior:"smooth"}); });
+    b.addEventListener("mouseenter",function(){ select(v,false); });
+    vlist.appendChild(b);
+  });
+
+  // ---- controls ----
+  function bindToggle(id,target,extra){
+    var btn=document.getElementById(id);
+    btn.addEventListener("click",function(){
+      var on=btn.getAttribute("aria-pressed")!=="true";
+      btn.setAttribute("aria-pressed",on?"true":"false");
+      document.getElementById(target).style.display=on?"":"none";
+      if(extra) extra(on);
+    });
+  }
+  bindToggle("tglStation","gStation");
+  bindToggle("tglCity","gCity",function(on){ document.getElementById("gCityLbl").style.display=on?"":"none"; });
+  bindToggle("tglSpokes","gSpokes");
+  document.querySelectorAll(".chip.range").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".chip.range").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var max=parseFloat(btn.getAttribute("data-max"));
+      VENUES.forEach(function(v){
+        var dim=v.km>max;
+        dotEls[v.name].classList.toggle("dim",dim);
+        tagEls[v.name].classList.toggle("dim",dim);
+      });
+      document.querySelectorAll(".vrow").forEach(function(r){
+        r.classList.toggle("dim",parseFloat(r.getAttribute("data-km"))>max);
+      });
+    });
+  });
+
+  // default selection: nearest venue
+  select(sorted[0],false);
+})();
+</script>
+</body>
+</html>
