@@ -104,6 +104,7 @@
   .detail.empty{border-color:var(--line);box-shadow:none;color:var(--muted);font-size:12px;line-height:1.5;}
   .detail .song{font-size:16px;font-weight:800;color:var(--phosphor);margin:0 0 1px;}
   .detail .place{font-size:12px;color:var(--text);margin:0 0 6px;}
+  .detail .ig-link{color:var(--phosphor);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--line-bright);}
   .detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
   .detail-grid .cell{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 6px;min-width:0;}
   .detail-grid .k{font-size:9px;color:var(--dim);letter-spacing:.08em;}
@@ -273,7 +274,7 @@ var SPOTS = [
   {song:"TimBar（ティムバー）", place:"DJバー・シーシャ", muni:"和歌山市吉田548 ニュー東和コーポ1F", pref:"和歌山県", lat:34.2341611, lng:135.1874206, acc:"address", cat:"バー"},
   {song:"LURU HALL / LURU MUSIC", place:"CDショップ＆ホール", muni:"和歌山市狐島298-1 FOXYテラス2F", pref:"和歌山県", lat:34.2448794, lng:135.1502067, acc:"address", cat:"レコード・CD店"},
   {song:"KAMOGO", place:"カフェ・交流拠点", muni:"海南市下津町方372-1", pref:"和歌山県", lat:34.1231519, lng:135.1503592, acc:"address", cat:"カフェ"},
-  {song:"浮草茶寮", place:"日本茶・環境音楽喫茶", muni:"有田郡湯浅町湯浅537-2", pref:"和歌山県", lat:34.0355486, lng:135.1756144, acc:"address", cat:"カフェ"}
+  {song:"浮草茶寮", place:"日本茶・環境音楽喫茶", muni:"有田郡湯浅町湯浅537-2", pref:"和歌山県", lat:34.0355486, lng:135.1756144, acc:"address", cat:"カフェ", ig:"ukikusa_saryo"}
 ];
 
 /* ===== イベントデータ（ベニューに紐づく開催予定・実績） ===== */
@@ -377,7 +378,7 @@ function computeAll(){
     var d = haversineKm(state.pos.lat, state.pos.lng, s.lat, s.lng);
     var b = bearingDeg(state.pos.lat, state.pos.lng, s.lat, s.lng);
     return { idx:i, song:s.song, place:s.place, muni:s.muni, pref:s.pref,
-             lat:s.lat, lng:s.lng, acc:s.acc, cat:s.cat, dist:d, bearing:b };
+             lat:s.lat, lng:s.lng, acc:s.acc, cat:s.cat, ig:s.ig || "", dist:d, bearing:b };
   });
   state.computed.sort(function(a, b){ return a.dist - b.dist; });
 }
@@ -474,7 +475,8 @@ function renderDetail(){
     '<p class="song"><span class="tag">' + esc(c.cat) + '</span>' +
     '<span class="tag ' + (c.acc === "area" ? "acc-area" : "") + '">' +
       (c.acc === "area" ? "座標：概略" : "座標：特定済") + '</span>' + esc(c.song) + '</p>' +
-    '<p class="place">' + esc(c.place) + ' ― ' + esc(c.muni) + '（' + esc(c.pref) + '）</p>' +
+    '<p class="place">' + esc(c.place) + ' ― ' + esc(c.muni) + '（' + esc(c.pref) + '）' +
+      (c.ig ? ' ・ <a class="ig-link" href="https://www.instagram.com/' + esc(c.ig) + '/" target="_blank" rel="noopener">Instagram @' + esc(c.ig) + '</a>' : '') + '</p>' +
     '<div class="detail-grid">' +
       '<div class="cell"><div class="k">距離</div><div class="v"><span class="mono">' + fmtDist(c.dist) + '</span></div></div>' +
       '<div class="cell"><div class="k">方角</div><div class="v">' + dirName(c.bearing) + ' <span class="mono">' + Math.round(c.bearing) + '°</span></div></div>' +
