@@ -20,7 +20,7 @@
 | 文化・温泉・ビール | 3 |
 
 座標の精度は acc で区別します（address＝住所レベル／area＝地区レベルの概略）。
-公式Instagramがあるスポットは ig（アカウント名）を持ち、詳細表示にリンクが出ます（浮草茶寮 @ukikusa_saryo）。
+公式Instagramがあるスポットは ig（アカウント名）を持ち、詳細表示にリンクが出ます（浮草茶寮 @ukikusa_saryo、二ノ丸温泉 @ninomaruonsen、GOLDEN RIVER @goldenriver01）。
 
 ## 移植元
 
