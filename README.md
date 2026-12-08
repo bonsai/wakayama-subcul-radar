@@ -1,23 +1,23 @@
 # 和歌山サブカルレーダー（wakayama-subcul-radar）
 
 和歌山のサブカルスポットを、現在地からの距離と方角でレーダーに映すページ。
-ライブハウス／バー／カフェ／レコード・CD店／文化・温泉・ビールなど、和歌山のサブカルチャーの現場18件が対象。
+ライブハウス／バー／カフェ／レコード・CD店／文化・温泉・ビールなど、和歌山のサブカルチャーの現場21件が対象。
 
 ## 公開（GitHub Pages）
 
 - 和歌山サブカルレーダー: https://bonsai.github.io/wakayama-subcul-radar/
 
-## スポット（18件）
+## スポット（21件）
 
-データは「和歌山サブカルマップ」（16スポット）に KAMOGO（海南市下津町方372-1）と浮草茶寮（湯浅町湯浅537-2）を追加した18件です。住所は2026-12-06にWebで裏取りし、概略だった5件（LIVE SPACE MOMENTS、Sound Toy Box、SHELTER、museum cafe Vintage、NeoGarataku）を住所レベルに更新しました。
+データは「和歌山サブカルマップ」（16スポット）に KAMOGO・浮草茶寮、さらに2026-12-09に Woo Joo（和歌山市元博労町54）・カフェ＆レコード 奏（湯浅町湯浅1594-17）・和歌山湯浅ワイナリー（湯浅町栖原332）を追加した21件です。SHELTERとクロスロード・レコードは既存登録済みでした。デートコース5店のCSVは date-course-5spots.csv。住所は2026-12-06にWebで裏取りし、概略だった5件（LIVE SPACE MOMENTS、Sound Toy Box、SHELTER、museum cafe Vintage、NeoGarataku）を住所レベルに更新しました。
 
 | 分類 | 件数 |
 |---|---|
 | ライブハウス | 6 |
 | バー | 3 |
-| カフェ | 4 |
+| カフェ | 6 |
 | レコード・CD店 | 2 |
-| 文化・温泉・ビール | 3 |
+| 文化・温泉・ビール | 4 |
 
 座標の精度は acc で区別します（address＝住所レベル／area＝地区レベルの概略）。
 公式Instagramがあるスポットは ig（アカウント名）を持ち、詳細表示にリンクが出ます（浮草茶寮 @ukikusa_saryo、二ノ丸温泉 @ninomaruonsen、GOLDEN RIVER @goldenriver01）。
